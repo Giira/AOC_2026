@@ -10,14 +10,14 @@ import (
 func day1() {
 	data := import_file("day1.txt")
 	part1(data)
-	part2(data)
+}
+
+type Count struct {
+	value string
+	count int
 }
 
 func part1(data []string) {
-	type Count struct {
-		value string
-		count int
-	}
 	counts := make(map[string]int)
 	for _, number := range data {
 		_, ok := counts[number]
@@ -45,9 +45,20 @@ func part1(data []string) {
 		}
 		out *= val
 	}
+	out2 := part2(sorted)
 	fmt.Printf("Part 1: %v\n", out)
+	fmt.Printf("Part 2: %v\n", out2)
 }
 
-func part2(data []string) {
-	return
+func part2(data []Count) int {
+	out := 1
+	length := len(data)
+	for i := range 3 {
+		val, err := strconv.Atoi(data[length-i-1].value)
+		if err != nil {
+			log.Fatalf("error: failed to convert string to int: %v", err)
+		}
+		out *= val
+	}
+	return out
 }
