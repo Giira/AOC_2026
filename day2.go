@@ -4,7 +4,6 @@ import "fmt"
 
 func day2() {
 	program := import_file("day2.txt")
-	// program := []string{"vvvvvv"}
 	d2part1(program)
 	d2part2(program)
 }
@@ -48,5 +47,30 @@ func d2part2(program []string) {
 		counts[string(char)] += 1
 	}
 	maxDist := 0
-
+	var skip []string
+	for key, count := range counts {
+		if count == 0 {
+			skip = append(skip, key)
+		}
+	}
+	order := []string{"r", "v", "b", "g", "y", "o"}
+	for _, out := range skip {
+		for i, c := range order {
+			if out == c {
+				order = append(order[:i], order[i+1:]...)
+			}
+		}
+	}
+	currentChar := "r"
+	for _, char := range order {
+		curr := path[currentChar]
+		next := path[char]
+		if next <= curr {
+			next += 6
+		}
+		distance := next - curr
+		maxDist += distance + ((counts[char] - 1) * 6)
+		currentChar = char
+	}
+	fmt.Printf("Day2 Part2: %v\n", maxDist)
 }
