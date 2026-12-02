@@ -18,5 +18,8 @@ func import_file(file string) []string {
 	for scanner.Scan() {
 		data = append(data, scanner.Text())
 	}
+	if err := scanner.Err(); err != nil {
+		log.Fatalf("error: bufio scanner failure to read text file: %v", err)
+	}
 	return data
 }

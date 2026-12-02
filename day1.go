@@ -9,7 +9,7 @@ import (
 
 func day1() {
 	data := import_file("day1.txt")
-	part1(data)
+	d1part1(data)
 }
 
 type Count struct {
@@ -17,7 +17,7 @@ type Count struct {
 	count int
 }
 
-func part1(data []string) {
+func d1part1(data []string) {
 	counts := make(map[string]int)
 	for _, number := range data {
 		_, ok := counts[number]
@@ -45,12 +45,12 @@ func part1(data []string) {
 		}
 		out *= val
 	}
-	out2 := part2(sorted)
-	fmt.Printf("Part 1: %v\n", out)
-	fmt.Printf("Part 2: %v\n", out2)
+	out2 := d1part2(sorted)
+	fmt.Printf("Day 1 Part 1: %v\n", out)
+	fmt.Printf("Day 1 Part 2: %v\n", out2)
 }
 
-func part2(data []Count) int {
+func d1part2(data []Count) int {
 	out := 1
 	length := len(data)
 	for i := range 3 {
