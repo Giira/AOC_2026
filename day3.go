@@ -12,7 +12,6 @@ func day3() {
 	lines := import_file("day3.txt")
 	grid := grid(lines)
 	d3part1(grid)
-	d3part2(grid)
 }
 
 func grid(lines []string) [][]Coord {
@@ -48,18 +47,46 @@ func countSquares(grid [][]Coord, i, j int) int {
 	return total
 }
 
+func countAngledSquares(grid [][]Coord, i, j int) int {
+	xlength := len(grid) - 1
+	ylength := len(grid[0]) - 1
+	total := 0
+	for x := i + 1; x <= xlength; x++ {
+		for y := j + 1; y <= ylength; y++ {
+			if grid[x][y].t {
+				dx := x - i
+				dy := y - j
+				b := y - dx
+				a := x + dy
+				if a <= xlength && b >= 0 {
+					if grid[a][b].t {
+						c := a - dx
+						d := b - dy
+						if d >= 0 {
+							if grid[c][d].t {
+								total += 1
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	return total
+}
+
 func d3part1(grid [][]Coord) {
 	count := 0
+	count2 := 0
 	for i, line := range grid {
 		for j, coord := range line {
 			if coord.t {
 				count += countSquares(grid, i, j)
+				count2 += countAngledSquares(grid, i, j)
 			}
 		}
 	}
-	fmt.Printf("Day3 Part1: %v squares\n", count)
-}
-
-func d3part2(grid [][]Coord) {
-	return
+	fmt.Printf("Day 3 Part 1: %v squares\n", count)
+	count2 += count
+	fmt.Printf("Day 3 Part 2: %v squares\n", count2)
 }
