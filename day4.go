@@ -2,11 +2,13 @@ package main
 
 import (
 	"fmt"
+	"strings"
 )
 
 func day4() {
 	data := import_file("day4.txt")
 	d4part1(data)
+	d4part2(data)
 }
 
 func inelligbleCheck(chunks []string) bool {
@@ -59,5 +61,10 @@ func d4part1(data []string) {
 			}
 		}
 	}
-	fmt.Printf("Day 4 Part 1: %v\n", total)
+	fmt.Printf("Day 4 Answer: %v\n", total)
+}
+
+func d4part2(data []string) {
+	datum := strings.Join(data, "")
+	d4part1([]string{datum})
 }
